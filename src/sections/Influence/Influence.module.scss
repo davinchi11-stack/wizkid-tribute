@@ -1,0 +1,146 @@
+@use "../../styles/variables" as *;
+
+.section {
+  position: relative;
+  background: var(--bg);
+}
+
+.section .bg {
+  position: absolute;
+  inset: 0;
+}
+
+// Flat scrim on top of photography, no gradients.
+.veil {
+  position: absolute;
+  inset: 0;
+  background: rgba(10, 9, 9, 0.38);
+  pointer-events: none;
+}
+
+// Scene A
+.sceneA,
+.sceneC {
+  position: relative;
+  min-height: 100svh;
+  overflow: clip;
+  background: var(--bg);
+}
+
+.aInner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--s-12);
+  min-height: 100svh;
+  padding: var(--s-24) var(--gutter) var(--s-12);
+}
+
+.aCopy {
+  display: grid;
+  gap: var(--s-4);
+  max-width: 30rem;
+  font-size: var(--fs-body);
+
+  @include desktop {
+    font-size: var(--fs-lead);
+  }
+}
+
+.aTitle {
+  font-size: min(18vw, 14svh);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+
+  @include desktop {
+    font-size: min(8.4vw, 24svh);
+  }
+}
+
+// Scene B
+.sceneB {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: center;
+  gap: var(--s-12);
+  min-height: 100svh;
+  padding: var(--s-32) 0 var(--s-24);
+  overflow: clip;
+  background: var(--burgundy-deep);
+}
+
+.bTitle {
+  padding-inline: var(--gutter);
+  font-size: min(10.4vw, 11svh);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+
+  @include desktop {
+    font-size: min(7vw, 17svh);
+  }
+}
+
+.rows {
+  display: grid;
+  gap: var(--s-2);
+}
+
+.row {
+  display: flex;
+  gap: var(--s-12);
+  width: max-content;
+  white-space: nowrap;
+  will-change: transform;
+}
+
+.name {
+  font-weight: 800;
+  font-size: clamp(2.75rem, 8vw, 8rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+.outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--text);
+}
+
+.bNote {
+  padding-inline: var(--gutter);
+  max-width: 38rem;
+  font-size: var(--fs-body);
+  color: var(--text);
+
+  @include desktop {
+    margin-left: auto;
+    margin-right: var(--gutter);
+    padding-inline: 0;
+    font-size: var(--fs-lead);
+  }
+}
+
+// Scene C
+.sceneC {
+  display: flex;
+  align-items: flex-end;
+}
+
+.cTitle {
+  position: relative;
+  z-index: 2;
+  padding: var(--s-24) var(--gutter) var(--s-16);
+  font-size: min(10vw, 8svh);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  max-width: 100%;
+
+  @include desktop {
+    font-size: min(6.4vw, 14svh);
+    padding-bottom: var(--s-24);
+  }
+}

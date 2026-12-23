@@ -1,0 +1,237 @@
+@use "../../styles/variables" as *;
+
+.section {
+  position: relative;
+  background: var(--bg);
+}
+
+// Static fallback: a vertical list of records, each with cover, details and title.
+.viewport {
+  padding: var(--s-24) var(--gutter);
+}
+
+.track {
+  display: grid;
+  gap: var(--s-24);
+}
+
+.intro {
+  display: grid;
+  gap: var(--s-6);
+}
+
+.introTitle {
+  font-size: var(--fs-headline);
+  letter-spacing: -0.03em;
+}
+
+.introNote {
+  font-size: var(--fs-lead);
+  color: var(--text-muted);
+}
+
+.hint {
+  display: none;
+}
+
+.panel {
+  --stage: var(--bg);
+  display: grid;
+  gap: var(--s-6);
+  max-width: 40rem;
+}
+
+.artWrap {
+  width: min(100%, 26rem);
+}
+
+.art {
+  width: 100%;
+}
+
+.meta {
+  display: grid;
+  gap: var(--s-2);
+}
+
+.released {
+  font-size: var(--fs-sm);
+  font-weight: 800;
+  color: var(--accent);
+}
+
+.note {
+  font-size: var(--fs-body);
+}
+
+.name {
+  order: -1;
+  font-size: calc(var(--m) * 0.8vw);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+}
+
+.progress {
+  display: none;
+}
+
+@include motion {
+  .section {
+    height: 100svh;
+    min-height: 34rem;
+    overflow: clip;
+  }
+
+  .viewport {
+    position: relative;
+    height: 100%;
+    padding: 0;
+    overflow: clip;
+  }
+
+  .track {
+    display: flex;
+    gap: 0;
+    height: 100%;
+    width: max-content;
+    will-change: transform;
+  }
+
+  .intro,
+  .panel {
+    position: relative;
+    flex: 0 0 100vw;
+    width: 100vw;
+    max-width: none;
+    height: 100%;
+    display: block;
+  }
+
+  .intro {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: var(--s-6);
+    padding: 0 var(--gutter);
+  }
+
+  .introTitle {
+    font-size: min(10.4vw, 23svh);
+    line-height: 0.95;
+  }
+
+  .introNote {
+    max-width: 30ch;
+    font-size: var(--fs-lead);
+    color: var(--text);
+  }
+
+  .hint {
+    display: flex;
+    align-items: center;
+    gap: var(--s-2);
+    margin-top: var(--s-4);
+    font-size: var(--fs-sm);
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .artWrap {
+    position: absolute;
+  }
+
+  .art {
+    height: 100%;
+    width: 100%;
+  }
+
+  .meta {
+    position: absolute;
+    will-change: transform;
+  }
+
+  .name {
+    position: absolute;
+    left: var(--gutter);
+    right: var(--gutter);
+    bottom: 0;
+    order: 0;
+    padding-bottom: 6svh;
+    text-wrap: wrap;
+    z-index: 2;
+  }
+
+  .progress {
+    position: absolute;
+    left: var(--gutter);
+    right: var(--gutter);
+    bottom: var(--s-4);
+    z-index: 3;
+    display: block;
+    height: 1px;
+    background: var(--line);
+  }
+
+  .fill {
+    height: 100%;
+    background: var(--accent);
+    transform-origin: 0 50%;
+    transform: scaleX(0);
+  }
+}
+
+@include motion-desktop {
+  .artWrap {
+    top: 12vh;
+    right: 6vw;
+    width: 44svh;
+    height: 44svh;
+  }
+
+  .meta {
+    top: 14vh;
+    left: var(--gutter);
+    width: min(26rem, 32vw);
+  }
+
+  .name {
+    font-size: min(calc(var(--d) * 1vw), calc(var(--d) * 1.65svh));
+    padding-bottom: 7svh;
+  }
+}
+
+@include motion-mobile {
+  .intro .introTitle {
+    font-size: min(17vw, 12svh);
+  }
+
+  .artWrap {
+    top: 11svh;
+    left: var(--gutter);
+    width: 60vw;
+    height: auto;
+  }
+
+  .art {
+    height: auto;
+    width: 100%;
+  }
+
+  .meta {
+    left: var(--gutter);
+    right: var(--gutter);
+    top: calc(11svh + 60vw + var(--s-4));
+  }
+
+  .note {
+    font-size: var(--fs-sm);
+    line-height: 1.4;
+  }
+
+  .name {
+    font-size: min(calc(var(--m) * 1vw), calc(var(--m) * 0.95svh));
+    padding-bottom: calc(var(--s-4) + 2rem);
+  }
+}

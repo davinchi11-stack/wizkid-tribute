@@ -1,0 +1,102 @@
+@use "../../styles/variables" as *;
+
+.hero {
+  position: relative;
+  background: var(--bg);
+  height: 100svh;
+  min-height: 34rem;
+  overflow: clip;
+}
+
+.stage {
+  position: relative;
+  height: 100%;
+  padding: var(--s-6) var(--gutter);
+}
+
+.media,
+.frame,
+.zoom {
+  @include fill;
+}
+
+.zoom {
+  transform-origin: 50% 50%;
+}
+
+.img {
+  @include fill;
+  object-fit: cover;
+  object-position: 50% 60%;
+}
+
+// Flat scrim keeps the type readable without gradients.
+.scrim {
+  @include fill;
+  background: var(--scrim);
+}
+
+.title {
+  position: absolute;
+  left: var(--gutter);
+  right: var(--gutter);
+  bottom: 12vh;
+  font-size: var(--fs-wordmark);
+  line-height: 0.9;
+  letter-spacing: -0.035em;
+  white-space: nowrap;
+  color: var(--text);
+
+  @include mobile {
+    bottom: 26svh;
+  }
+}
+
+.intro {
+  position: absolute;
+  left: var(--gutter);
+  bottom: var(--s-8);
+  max-width: 28ch;
+  font-size: var(--fs-body);
+  line-height: 1.4;
+  color: var(--text);
+
+  @include mobile {
+    right: var(--gutter);
+    bottom: calc(var(--s-16) + var(--s-8));
+    max-width: 34ch;
+  }
+}
+
+.scroll {
+  position: absolute;
+  right: var(--gutter);
+  bottom: var(--s-8);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  font-size: var(--fs-sm);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+
+  @include mobile {
+    left: var(--gutter);
+    right: auto;
+    bottom: var(--s-8);
+  }
+}
+
+.caption {
+  position: absolute;
+  right: var(--gutter);
+  top: calc(var(--s-16) + var(--s-6));
+  font-size: var(--fs-xs);
+  color: var(--text);
+  max-width: 20ch;
+  text-align: right;
+
+  @include mobile {
+    display: none;
+  }
+}

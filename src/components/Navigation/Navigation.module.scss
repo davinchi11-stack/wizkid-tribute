@@ -1,0 +1,131 @@
+@use "../../styles/variables" as *;
+
+.progress {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 2px;
+  z-index: 60;
+  pointer-events: none;
+}
+
+.bar {
+  height: 100%;
+  background: var(--accent);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+}
+
+.header {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 55;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--s-4) var(--gutter);
+  color: #fff;
+  mix-blend-mode: difference;
+  pointer-events: none;
+
+  > * {
+    pointer-events: auto;
+  }
+}
+
+.mark {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 800;
+  font-size: var(--fs-sm);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transition: opacity var(--t-base) var(--ease-out);
+}
+
+.markHidden {
+  opacity: 0;
+  pointer-events: none !important;
+}
+
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-height: 44px;
+  min-width: 44px;
+  padding-inline: var(--s-2);
+  font-size: var(--fs-sm);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transition: opacity var(--t-fast) ease;
+
+  &:hover {
+    opacity: 0.7;
+  }
+
+  &:active {
+    opacity: 0.5;
+  }
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  padding: var(--s-24) var(--gutter) var(--s-12);
+  background: var(--burgundy-deep);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--t-base) ease, visibility 0s linear var(--t-base);
+
+  &.open {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity var(--t-base) ease, visibility 0s;
+  }
+
+  ul {
+    display: grid;
+    gap: var(--s-2);
+  }
+
+  li {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity var(--t-base) var(--ease-out), transform var(--t-base) var(--ease-out);
+  }
+
+  &.open li {
+    opacity: 1;
+    transform: none;
+  }
+
+  a {
+    display: inline-block;
+    padding-block: var(--s-1);
+    font-weight: 800;
+    font-size: clamp(2.25rem, 8.5vw, 6.5rem);
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    color: var(--text);
+    transition: color var(--t-fast) ease, transform var(--t-fast) var(--ease-out);
+
+    &:hover {
+      color: var(--accent);
+      transform: translateX(12px);
+    }
+
+    &[aria-current="location"] {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 400;
+      text-transform: none;
+      color: var(--accent);
+    }
+  }
+}

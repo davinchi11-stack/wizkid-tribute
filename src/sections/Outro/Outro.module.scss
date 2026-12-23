@@ -1,0 +1,142 @@
+@use "../../styles/variables" as *;
+
+.section {
+  position: relative;
+  background: var(--bg);
+}
+
+.stage {
+  position: relative;
+  height: 100svh;
+  min-height: 34rem;
+  overflow: clip;
+}
+
+.section .bg {
+  position: absolute;
+  inset: 0;
+}
+
+.veil {
+  position: absolute;
+  inset: 0;
+  background: var(--bg);
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.closing {
+  position: absolute;
+  z-index: 2;
+  top: 16svh;
+  left: var(--gutter);
+  max-width: 18ch;
+  font-size: var(--fs-title);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.links {
+  position: absolute;
+  z-index: 2;
+  display: grid;
+  gap: var(--s-1);
+  left: var(--gutter);
+  top: 38svh;
+
+  @include desktop {
+    left: auto;
+    right: var(--gutter);
+    top: 16svh;
+    justify-items: end;
+  }
+
+  a,
+  .top {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-3);
+    min-height: 44px;
+    font-size: var(--fs-body);
+    font-weight: 800;
+    color: var(--text);
+    transition: color var(--t-fast) ease, transform var(--t-fast) var(--ease-out);
+
+    &:hover {
+      color: var(--accent);
+      transform: translateX(8px);
+    }
+
+    &:active {
+      transform: translateX(0);
+    }
+  }
+}
+
+.handle {
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+.top {
+  margin-top: var(--s-4);
+}
+
+.title {
+  position: absolute;
+  z-index: 2;
+  left: var(--gutter);
+  right: var(--gutter);
+  bottom: 5svh;
+  font-size: var(--fs-wordmark);
+  line-height: 0.9;
+  letter-spacing: -0.035em;
+  white-space: nowrap;
+}
+
+// .colophon {
+//   display: grid;
+//   gap: var(--s-4);
+//   padding: var(--s-16) var(--gutter) var(--s-16);
+//   font-size: var(--fs-sm);
+//   line-height: 1.5;
+//   color: var(--text-muted);
+   
+  
+
+//   p {
+//     max-width: 60ch;
+//   }
+// }
+
+.colophon {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--s-4);
+  padding: var(--s-16) var(--gutter);
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+  color: var(--text-muted);
+
+  p {
+    max-width: 60ch;
+  }
+
+  @media (max-width: 720px) {
+    display: grid;
+    gap: var(--s-4);
+  }
+}
+
+@include motion {
+  .closing,
+  .links li {
+    visibility: hidden; // set visible by the scroll timeline
+  }
+}
+
+

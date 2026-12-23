@@ -1,0 +1,219 @@
+@use "../../styles/variables" as *;
+
+.section {
+  position: relative;
+  background: var(--bg);
+}
+
+// Static fallback: a plain vertical chronicle.
+.stage {
+  padding: var(--s-24) var(--gutter) var(--s-16);
+}
+
+.heading {
+  font-size: var(--fs-headline);
+  letter-spacing: -0.03em;
+  margin-bottom: var(--s-16);
+}
+
+.slides {
+  display: grid;
+  gap: var(--s-24);
+}
+
+.slide {
+  display: grid;
+  gap: var(--s-4);
+}
+
+.photo {
+  aspect-ratio: 4 / 3;
+  width: 100%;
+  max-width: 40rem;
+}
+
+.year {
+  font-size: clamp(4rem, 16vw, 9rem);
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.copy {
+  display: grid;
+  gap: var(--s-3);
+  max-width: 34rem;
+}
+
+.title {
+  font-size: var(--fs-title);
+}
+
+.body {
+  font-size: var(--fs-body);
+  color: var(--text);
+}
+
+.rail {
+  display: none;
+}
+
+.short {
+  display: none;
+}
+
+
+@include motion {
+  .section {
+    height: 100svh;
+    min-height: 34rem;
+    overflow: clip;
+  }
+
+  .stage {
+    position: relative;
+    height: 100%;
+    padding: 0;
+  }
+
+  .heading {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .slides {
+    display: block;
+  }
+
+  .slide {
+    position: absolute;
+    inset: 0;
+    display: block;
+    pointer-events: none;
+  }
+
+  .photo {
+    position: absolute;
+    max-width: none;
+    aspect-ratio: auto;
+    pointer-events: auto;
+  }
+
+  .year {
+    position: absolute;
+    left: var(--gutter);
+    z-index: 2;
+    color: var(--text);
+    mix-blend-mode: normal;
+  }
+
+  .copy {
+    position: absolute;
+    left: var(--gutter);
+    z-index: 2;
+  }
+
+  .rail {
+    position: absolute;
+    left: var(--gutter);
+    right: var(--gutter);
+    bottom: var(--s-6);
+    z-index: 3;
+    display: grid;
+    gap: var(--s-3);
+  }
+
+  .track {
+    height: 1px;
+    background: var(--line);
+  }
+
+  .fill {
+    height: 100%;
+    background: var(--accent);
+    transform-origin: 0 50%;
+    transform: scaleX(0);
+  }
+
+  .labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: var(--fs-xs);
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    font-variant-numeric: tabular-nums;
+    color: var(--text-muted);
+  }
+}
+
+@include motion-desktop {
+  .photo {
+    top: 14vh;
+    bottom: 16vh;
+    right: var(--gutter);
+    width: 38vw;
+  }
+
+  .year {
+    top: 12vh;
+    font-size: min(12.4vw, 30svh);
+  }
+
+  .copy {
+    bottom: 16vh;
+    width: min(32rem, 34vw);
+  }
+
+  .title {
+    font-size: clamp(1.5rem, 2.6vw, 2.5rem);
+  }
+}
+
+@include motion-mobile {
+  .long {
+    display: none;
+  }
+
+  .short {
+    display: inline;
+  }
+
+  .photo {
+    width: auto;
+  }
+
+  .photo {
+    top: 11svh;
+    left: var(--gutter);
+    right: var(--gutter);
+    height: 36svh;
+  }
+
+  .year {
+    top: calc(11svh + 36svh - 0.3em);
+    font-size: min(21vw, 12svh);
+    white-space: nowrap;
+  }
+
+  .copy {
+    left: var(--gutter);
+    right: var(--gutter);
+    bottom: calc(var(--s-6) + 3.25rem);
+    gap: var(--s-2);
+  }
+
+  .title {
+    font-size: 1.375rem;
+  }
+
+  .body {
+    font-size: var(--fs-sm);
+    line-height: 1.4;
+  }
+}

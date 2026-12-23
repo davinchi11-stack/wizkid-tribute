@@ -1,0 +1,194 @@
+@use "./variables" as *;
+
+// Colour tokens, named by job.
+// Contrast (calculated, WCAG 2.2):
+//   --text on --bg 16.6:1 | --text-muted on --bg 7.4:1 | --accent on --bg 8.8:1
+//   --text on --burgundy 13.9:1 | --text-muted on --burgundy 6.2:1 | --accent on --burgundy 7.4:1
+//   --bg on --accent 8.8:1 | --bg on --text 16.6:1
+:root {
+  --bg: #0a0909;
+  --surface: #141111;
+  --burgundy: #3d0b17;
+  --burgundy-deep: #2a0a12;
+  --text: #efeadf;
+  --text-muted: #a39d92;
+  --accent: #c9a86a;
+  --line: rgba(239, 234, 223, 0.22);
+  --scrim: rgba(10, 9, 9, 0.42);
+
+  --font-display: "Syne", "Helvetica Neue", Arial, sans-serif;
+  --font-serif: "Bodoni Moda Variable", "Didot", "Bodoni 72", Georgia, serif;
+
+  // Spacing scale
+  --s-1: 0.25rem;
+  --s-2: 0.5rem;
+  --s-3: 0.75rem;
+  --s-4: 1rem;
+  --s-6: 1.5rem;
+  --s-8: 2rem;
+  --s-12: 3rem;
+  --s-16: 4rem;
+  --s-24: 6rem;
+  --s-32: 8rem;
+  --s-40: 10rem;
+  --gutter: 1rem;
+
+  // Type scale
+  --fs-xs: 0.8125rem;
+  --fs-sm: 0.9375rem;
+  --fs-body: 1.0625rem;
+  --fs-lead: clamp(1.125rem, 1.4vw, 1.375rem);
+  --fs-title: clamp(1.5rem, 3.2vw, 3rem);
+  --fs-headline: clamp(2.5rem, 8.4vw, 9rem);
+  // Syne 800 "WIZKID" measures 6.2em after tracking: fit it exactly to the gutters.
+  --fs-wordmark: calc((100vw - 2 * var(--gutter)) / 6.3);
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --t-fast: 200ms;
+  --t-base: 300ms;
+
+  @include desktop {
+    --gutter: 3rem;
+    --fs-body: 1.125rem;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--bg);
+  color: var(--text);
+  -webkit-text-size-adjust: 100%;
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  overflow-x: clip;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--fs-body);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+figure,
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+  max-width: 65ch;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+// The one highlight idea: a change of typeface.
+// Key words switch from the wide display face to a high-contrast italic serif in gold.
+em {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-variation-settings: "opsz" 96;
+  text-transform: none;
+  letter-spacing: -0.01em;
+  color: var(--accent);
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+// SplitText line masks: give descenders and italics room inside the clip.
+.split-mask {
+  padding-block: 0.1em;
+  margin-block: -0.1em;
+  padding-inline: 0.06em;
+  margin-inline: -0.06em;
+}
+
+.split-line,
+.split-word,
+.split-char {
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+

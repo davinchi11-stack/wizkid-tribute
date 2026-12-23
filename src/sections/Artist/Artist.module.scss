@@ -1,0 +1,130 @@
+@use "../../styles/variables" as *;
+
+.section {
+  position: relative;
+  background: var(--bg);
+}
+
+// Static fallback (reduced motion): heading, picture, copy stacked and readable.
+.stage {
+  display: grid;
+  gap: var(--s-8);
+  padding: var(--s-24) var(--gutter);
+}
+
+.statement {
+  transform-origin: 0 0;
+}
+
+.heading {
+  font-size: clamp(2.5rem, 10.4vw, 5rem);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+}
+
+.brM {
+  display: none;
+}
+
+.image {
+  aspect-ratio: 4 / 5;
+  width: 100%;
+  max-width: 34rem;
+}
+
+.copyBlock {
+  display: grid;
+  gap: var(--s-4);
+}
+
+.copy {
+  font-size: var(--fs-lead);
+  line-height: 1.45;
+}
+
+@include motion {
+  .section {
+    height: 100svh;
+    min-height: 34rem;
+    overflow: clip;
+  }
+
+  .stage {
+    position: relative;
+    display: block;
+    height: 100%;
+    padding: 0;
+  }
+
+  .statement {
+    position: absolute;
+    top: 14vh;
+    left: var(--gutter);
+    will-change: transform;
+  }
+
+  .heading {
+    font-size: min(8vw, 20svh);
+    line-height: 0.95;
+    white-space: nowrap;
+  }
+
+  .image {
+    position: absolute;
+    max-width: none;
+    aspect-ratio: auto;
+  }
+
+  .copyBlock {
+    position: absolute;
+    gap: var(--s-4);
+  }
+
+  .copy {
+    visibility: hidden; // revealed by the timeline; JS sets the real state
+  }
+}
+
+@include motion-desktop {
+  .image {
+    top: 14vh;
+    bottom: 14vh;
+    right: var(--gutter);
+    width: 31vw;
+  }
+
+  .copyBlock {
+    left: var(--gutter);
+    bottom: 14vh;
+    width: min(34rem, 38vw);
+  }
+}
+
+@include motion-mobile {
+  .heading {
+    font-size: min(13vw, 9svh);
+  }
+
+  .brM {
+    display: inline;
+  }
+
+  .image {
+    top: 30svh;
+    left: var(--gutter);
+    right: var(--gutter);
+    height: 27svh;
+  }
+
+  .copyBlock {
+    left: var(--gutter);
+    right: var(--gutter);
+    bottom: var(--s-12);
+    gap: var(--s-3);
+  }
+
+  .copy {
+    font-size: var(--fs-body);
+    line-height: 1.4;
+  }
+}
